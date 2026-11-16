@@ -857,7 +857,7 @@ var KIND = { "AI": "不错的 AI 活动", "创业": "不错的创业活动", "�
 var unsel = {};
 function sendable() { return ALL.filter(function (x) { return has(x.id) && live(x); }); }
 function ticked(x) { return !unsel[x.id]; }
-function copyLabel() { var all = sendable(), n = all.filter(ticked).length; return !all.length || n === all.length ? "复制清单，发给朋友" : n ? "复制勾选的 " + n + " 场" : "请先勾选活动"; }
+function copyLabel() { var all = sendable(), n = all.filter(ticked).length; return !all.length || n === all.length ? "复制清单，发给朋友" : n ? "复制这 " + n + " 场，发给朋友" : "先勾选，再发给朋友"; }
 // nothing that can be sent is ticked: the button turns grey and says so; it still answers a tap, with a toast (2026-11-16)
 function noTick() { var all = sendable(); return all.length > 0 && !all.filter(ticked).length; }
 document.addEventListener("change", function (e) {
